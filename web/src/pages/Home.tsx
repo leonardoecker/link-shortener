@@ -198,24 +198,23 @@ export function HomePage() {
                     </span>
                   </div>
                 ) : (
-                  <div className="max-h-80 overflow-y-auto">
+                  <div className="max-h-80 overflow-x-auto overflow-y-auto">
                     {data?.links.map((link) => (
                       <div
                         key={link.id}
                         className="
                         grid
-                        grid-cols-[minmax(0,1fr)_auto_auto]
+                        min-w-130
+                        grid-cols-[minmax(0,1fr)_auto_auto_auto]
                         items-center
-                        gap-x-3
-                        gap-y-2
+                        gap-4
                         border-b
                         border-gray-200
                         py-4
-                        sm:grid-cols-[minmax(0,1fr)_auto_auto_auto]
-                        sm:gap-4
+                        md:min-w-0
                         "
                       >
-                        <div className="col-span-3 min-w-0 sm:col-span-1">
+                        <div className="min-w-0">
                           <a
                             className="truncate font-semibold text-blue-base"
                             href={`${frontendUrl}/${link.shortUrl}`}
